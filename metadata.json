@@ -1,0 +1,6 @@
+{
+  "name": "FIG Cape Town — Faith in God Ministries International",
+  "description": "Official web application for Faith in God Ministries International — Cape Town Branch. Building faith, family, and posterity in the Mother City.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
