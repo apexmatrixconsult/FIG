@@ -15,9 +15,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
   return (
     <footer className="border-t border-[#E5E7EB] bg-[#FAF9F6] pt-14 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E5E7EB]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-[#E5E7EB]">
           {/* Column 1: Cape Town Assembly Identity */}
-          <div className="md:col-span-4 space-y-3">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-3">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center justify-center h-14 w-[168px] overflow-hidden shrink-0">
                 <img
@@ -40,7 +40,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
           </div>
 
           {/* Column 2: Address & Service Times */}
-          <div className="md:col-span-4 space-y-3 text-sm text-[#4B5563]">
+          <div className="lg:col-span-4 space-y-3 text-sm text-[#4B5563]">
             <h3 className="font-display text-sm font-bold text-[#111827]">
               Cape Town Sanctuary & Times
             </h3>
@@ -76,7 +76,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
           </div>
 
           {/* Column 3: Quick Links & Social */}
-          <div className="md:col-span-4 grid grid-cols-2 gap-6 text-sm">
+          <div className="lg:col-span-4 grid grid-cols-2 gap-6 text-sm">
             <div className="space-y-2.5">
               <h3 className="font-display text-sm font-bold text-[#111827]">
                 Connect & Quick Links

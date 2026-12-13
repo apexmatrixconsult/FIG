@@ -119,7 +119,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
       aria-labelledby="admin-portal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
     >
-      <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-xl p-6 sm:p-8">
+      <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-4xl w-full max-h-[90dvh] overflow-y-auto shadow-xl p-5 sm:p-8">
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
           <div>
             <p className="text-xs font-semibold text-[#DC2626]">

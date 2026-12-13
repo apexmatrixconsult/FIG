@@ -151,7 +151,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ newsItems }) => {
           aria-labelledby="news-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
         >
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-xl">
+          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto shadow-xl">
             <div className="aspect-[16/9] overflow-hidden relative bg-[#FAF9F6]">
               {activeArticle.imageUrl ? (
                 <ResilientImage

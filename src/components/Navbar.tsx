@@ -20,28 +20,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onPlanVisit }) => {
 
   return (
     <header className="sticky top-0 z-40 h-16 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E7EB]">
-      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 xl:gap-8">
         {/* Zone 1: Single-line Brand Lockup */}
         <a
           href="#home"
           className="flex items-center gap-2.5 text-[#111827] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DC2626] rounded-md"
         >
-          <span className="inline-flex items-center justify-center h-11 w-[132px] overflow-hidden shrink-0">
-            <img
-              src="/assets/aistudio/Fig_Logo_f11e4faa.png"
-              alt="Faith in God Ministries International logo"
-              className="w-full h-full object-cover object-center scale-[1.2]"
-            />
-          </span>
-          <span className="hidden sm:inline font-display font-bold text-sm sm:text-base tracking-tight whitespace-nowrap shrink-0 text-[#1E3A8A]">
-            Cape Town
+          <img
+            src="/assets/aistudio/Champions_Logo_a07661ef.PNG"
+            alt="Champions World Assembly logo"
+            className="h-11 w-11 object-contain shrink-0"
+          />
+          <span className="font-display font-bold text-xs sm:text-sm xl:text-base tracking-tight whitespace-nowrap shrink-0 truncate max-w-[215px] sm:max-w-none">
+            Champions World Assembly{' '}
+            <span className="text-[#9CA3AF] font-normal mx-0.5">|</span>{' '}
+            <span className="text-[#1E3A8A]">Cape Town</span>
           </span>
         </a>
 
         {/* Zone 2: Single-line Navigation Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#4B5563]"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-[#4B5563]"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onPlanVisit }) => {
           <button
             type="button"
             onClick={onPlanVisit}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
+            className="hidden sm:inline-flex items-center justify-center px-4 xl:px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
           >
             Plan Your Visit
           </button>
@@ -76,9 +76,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onPlanVisit }) => {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer (<1024px) */}
       {drawerOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E5E7EB] shadow-lg">
+        <div className="lg:hidden bg-white border-b border-[#E5E7EB] shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <nav
             aria-label="Mobile Navigation"
             className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1"

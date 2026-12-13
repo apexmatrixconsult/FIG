@@ -114,7 +114,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111827] antialiased">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#111827] antialiased overflow-x-hidden">
       <Navbar
         onPlanVisit={() => {
           setPreselectedMinistry(undefined);

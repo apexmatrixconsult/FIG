@@ -80,7 +80,7 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
           aria-labelledby="ministry-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
         >
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-xl">
+          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-xl w-full max-h-[90dvh] overflow-y-auto shadow-xl">
             <div className="aspect-[16/9] relative overflow-hidden bg-[#FAF9F6]">
               <ResilientImage
                 src={selectedMinistry.imageUrl}

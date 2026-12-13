@@ -16,7 +16,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
       aria-labelledby="privacy-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
     >
-      <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-xl p-6 sm:p-8">
+      <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto shadow-xl p-5 sm:p-8">
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-5 h-5 text-[#1E3A8A]" />
