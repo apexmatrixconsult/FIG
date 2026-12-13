@@ -29,7 +29,7 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {INITIAL_MINISTRIES.map((ministry) => (
             <article
               key={ministry.id}
@@ -44,7 +44,7 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-6">
+                <div className="p-5 sm:p-6">
                   <p className="text-xs font-medium text-[#4B5563] mb-1.5">
                     {ministry.tagline}
                   </p>
@@ -57,7 +57,7 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-2">
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-2">
                 <button
                   type="button"
                   onClick={() => setSelectedMinistry(ministry)}

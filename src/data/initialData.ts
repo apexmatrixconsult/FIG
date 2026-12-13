@@ -11,6 +11,7 @@ export const GENERATED_IMAGES = {
   kingdomWoman: '/src/assets/images/ministry_kingdom_woman_1796810727251.jpg',
   realMan: '/src/assets/images/ministry_real_man_1796810725979.jpg',
   youthFire: '/src/assets/images/ministry_youth_fire_1796810725231.jpg',
+  arrowKids: '/src/assets/images/ministry_arrow_kids_1797202727602.jpg',
   watchLiveStage: '/src/assets/images/media_watch_live_stage_1796810726497.jpg',
   operationNehemiah: '/src/assets/images/news_operation_nehemiah_1796810726063.jpg',
 };
@@ -69,6 +70,22 @@ export const INITIAL_MINISTRIES: MinistryInfo[] = [
       'Campus fellowships at UCT, CPUT, and UWC',
       'Creative worship, media arts & apologetics dialogues',
       'Career readiness, leadership training & city outreach',
+    ],
+  },
+  {
+    id: 'arrow-kids',
+    name: 'Arrow Kids',
+    tagline: 'Ages 3–12 · Bible Stories · Worship · Creativity',
+    description:
+      'Nurturing children in Cape Town with joyful Bible discovery, age-tailored discipleship, and safe Sunday classrooms.',
+    imageUrl: GENERATED_IMAGES.arrowKids,
+    meetingSchedule: 'Every Sunday · 09:30 SAST (Safe Check-In from 09:00)',
+    venue: 'Maitland Sanctuary — Arrow Kids Classrooms',
+    leaders: 'Sister Chiedza Banda & Deaconess Lauren Abrahams',
+    focusAreas: [
+      'Early Foundations (Ages 3–5): tactile storytelling, worship songs & play',
+      'Junior Explorers (Ages 6–9): interactive Scripture lessons & creative crafts',
+      'Pre-Teens (Ages 10–12): character building, prayer & mentoring for high school',
     ],
   },
 ];

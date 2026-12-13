@@ -31,10 +31,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onPlanVisit }) => {
             alt="Champions World Assembly logo"
             className="h-11 w-11 object-contain shrink-0"
           />
-          <span className="font-display font-bold text-xs sm:text-sm xl:text-base tracking-tight whitespace-nowrap shrink-0 truncate max-w-[215px] sm:max-w-none">
-            Champions World Assembly{' '}
-            <span className="text-[#9CA3AF] font-normal mx-0.5">|</span>{' '}
-            <span className="text-[#1E3A8A]">Cape Town</span>
+          <span className="font-display font-bold tracking-tight flex flex-col sm:flex-row sm:items-center sm:gap-1.5 leading-tight shrink-0">
+            <span className="text-[13px] sm:text-sm xl:text-base text-[#111827] whitespace-nowrap">
+              Champions World Assembly
+            </span>
+            <span className="hidden sm:inline text-[#9CA3AF] font-normal">|</span>
+            <span className="text-[11px] sm:text-sm xl:text-base font-semibold sm:font-bold text-[#1E3A8A] whitespace-nowrap">
+              Cape Town
+            </span>
           </span>
         </a>
 

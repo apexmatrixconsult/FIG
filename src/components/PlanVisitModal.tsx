@@ -208,7 +208,7 @@ export const PlanVisitModal: React.FC<PlanVisitModalProps> = ({
                   <option>Kingdom Woman</option>
                   <option>Real Man</option>
                   <option>Youth Fire</option>
-                  <option>Arrow Kids & Families</option>
+                  <option value="Arrow Kids">Arrow Kids (Ages 3–12 & Families)</option>
                   <option>Worship Culture Cohort</option>
                 </select>
               </div>
