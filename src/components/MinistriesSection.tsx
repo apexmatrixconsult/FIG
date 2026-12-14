@@ -6,28 +6,35 @@ import { ResilientImage } from './ResilientImage';
 
 interface MinistriesSectionProps {
   onConnectMinistry: (ministryName: string) => void;
+  hideHeading?: boolean;
 }
 
 export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
   onConnectMinistry,
+  hideHeading = false,
 }) => {
   const [selectedMinistry, setSelectedMinistry] = useState<MinistryInfo | null>(null);
 
   return (
-    <section id="ministries" className="py-16 sm:py-20 border-t border-[#E5E7EB]">
+    <section
+      id={hideHeading ? undefined : 'ministries'}
+      className={hideHeading ? 'py-12 sm:py-16' : 'py-16 sm:py-20 border-t border-[#E5E7EB]'}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10">
-          <p className="text-xs font-semibold tracking-wider uppercase text-[#DC2626] mb-2">
-            Core Ministries
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111827] tracking-tight text-balance">
-            Equipping every generation in Cape Town.
-          </h2>
-          <p className="text-base text-[#4B5563] mt-3 leading-relaxed">
-            Whether you are raising a family, leading in the marketplace, or studying at
-            UCT, CPUT, or UWC, there is a discipleship community built for you.
-          </p>
-        </div>
+        {!hideHeading && (
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-semibold tracking-wider uppercase text-[#DC2626] mb-2">
+              Core Ministries
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111827] tracking-tight text-balance">
+              Equipping every generation in Cape Town.
+            </h2>
+            <p className="text-base text-[#4B5563] mt-3 leading-relaxed">
+              Whether you are raising a family, leading in the marketplace, or studying at
+              UCT, CPUT, or UWC, there is a discipleship community built for you.
+            </p>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {INITIAL_MINISTRIES.map((ministry) => (

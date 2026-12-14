@@ -2,12 +2,14 @@ import React from 'react';
 import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 
 interface FooterSectionProps {
+  onNavigatePage: (page: 'home' | 'about' | 'ministries') => void;
   onOpenPlanVisit: () => void;
   onOpenAdmin: () => void;
   onOpenPrivacy: () => void;
 }
 
 export const FooterSection: React.FC<FooterSectionProps> = ({
+  onNavigatePage,
   onOpenPlanVisit,
   onOpenAdmin,
   onOpenPrivacy,
@@ -82,6 +84,24 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 Connect & Quick Links
               </h3>
               <ul className="space-y-2 text-[#4B5563]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigatePage('about')}
+                    className="text-left hover:text-[#111827] transition-colors cursor-pointer"
+                  >
+                    About Us
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => onNavigatePage('ministries')}
+                    className="text-left hover:text-[#111827] transition-colors cursor-pointer"
+                  >
+                    Core Ministries
+                  </button>
+                </li>
                 <li>
                   <button
                     type="button"

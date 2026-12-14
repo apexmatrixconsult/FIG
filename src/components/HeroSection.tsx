@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, Clock, Play } from 'lucide-react';
-import { IMPACT_METRICS } from '../data/initialData';
+import { Clock, Play, UserPlus } from 'lucide-react';
 import { computeCountdown, CountdownSnapshot } from '../utils/sastTime';
 
 interface HeroSectionProps {
   onWatchLive: () => void;
+  onImNew: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }) => {
   const [countdownMode, setCountdownMode] = useState<'sunday' | 'conference'>('sunday');
   const [snapshot, setSnapshot] = useState<CountdownSnapshot>(() =>
     computeCountdown('sunday')
@@ -24,7 +24,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive }) => {
   const pad = (val: number) => String(val).padStart(2, '0');
 
   const countdownCard = (
-    <div className="relative w-full max-w-[320px] md:max-w-[300px] lg:max-w-[310px] overflow-hidden bg-[#091830]/35 backdrop-blur-md border border-white/30 rounded-xl p-3 sm:p-3.5 text-white shadow-[0_10px_30px_rgba(4,12,28,0.35),inset_0_1px_0_rgba(255,255,255,0.38)]">
+    <div className="relative w-full max-w-[300px] sm:max-w-[310px] overflow-hidden bg-[#091830]/35 backdrop-blur-md border border-white/30 rounded-xl p-3 sm:p-3.5 text-white shadow-[0_10px_30px_rgba(4,12,28,0.35),inset_0_1px_0_rgba(255,255,255,0.38)]">
       {/* Subtle glossy top sheen */}
       <div
         aria-hidden="true"
@@ -112,51 +112,53 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive }) => {
     </div>
   );
 
-  const heroCopy = (
-    <>
-      <p className="text-xs sm:text-sm font-semibold tracking-wide text-white/95 [text-shadow:0_1px_6px_rgba(6,16,36,0.75)] mb-2 sm:mb-3">
-        Faith in God Ministries International · Cape Town Branch
-      </p>
-      <h1 className="font-display text-[clamp(1.85rem,4vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_14px_rgba(6,16,36,0.75)] text-balance mb-3.5 sm:mb-5">
-        Welcome to Champions World Assembly
-      </h1>
-      <p className="text-sm sm:text-base lg:text-lg text-white/95 [text-shadow:0_1px_8px_rgba(6,16,36,0.85)] leading-relaxed max-w-[54ch] mb-6 sm:mb-8">
-        Bring them in, train them, and release them. Join a vibrant family in Cape Town
-        building people, homes, and communities grounded in Christian values.
-      </p>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onWatchLive}
-          className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          <Play className="w-4 h-4 fill-current" />
-          Watch Live
-        </button>
-        <a
-          href="#events"
-          className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-semibold text-white bg-white/15 backdrop-blur-sm border border-white/50 hover:bg-white/25 transition-colors whitespace-nowrap shrink-0"
-        >
-          <Calendar className="w-4 h-4" />
-          Upcoming Events
-        </a>
-      </div>
-    </>
+  const actionButtons = (
+    <div className="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        onClick={onWatchLive}
+        className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <Play className="w-4 h-4 fill-current" />
+        Watch Live
+      </button>
+      <button
+        type="button"
+        onClick={onImNew}
+        className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-semibold text-white bg-white/15 backdrop-blur-sm border border-white/50 hover:bg-white/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <UserPlus className="w-4 h-4" />
+        I&apos;m New
+      </button>
+    </div>
   );
 
   return (
     <section id="home">
-      {/* Mobile (<768px): Uncropped Landscape Artwork Above Clean Deep-Navy Text & Countdown Block */}
-      <div className="md:hidden bg-[#071A36]">
+      {/* Mobile (<768px): Overlaid Hero Reverted with Left-Half Compact Copy Beside Couple */}
+      <div className="md:hidden relative w-full overflow-hidden min-h-[480px] flex items-stretch">
         <img
           src="/assets/aistudio/hero_sec__Landscape__05187ee2.png"
           alt="Cape Town Table Mountain twilight skyline and leadership portrait"
-          className="w-full h-auto block"
+          className="absolute inset-0 w-full h-full object-cover object-[72%_top]"
         />
-        <div className="bg-gradient-to-b from-[#071A36] via-[#0B2246] to-[#0E2B5C] px-4 sm:px-6 pt-6 pb-8 space-y-6">
-          <div>{heroCopy}</div>
-          <div className="flex justify-start">{countdownCard}</div>
+
+        <div className="relative z-10 w-full px-4 sm:px-6 pt-8 pb-8 flex flex-col justify-between gap-6">
+          {/* Left-half constrained text leaving couple on the right unobstructed */}
+          <div className="w-[56%] sm:w-[58%]">
+            <h1 className="font-display text-[1.4rem] sm:text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:0_2px_12px_rgba(6,16,36,0.85)] text-balance mb-2.5">
+              Welcome to Champions World Assembly
+            </h1>
+            <p className="text-xs sm:text-sm text-white/95 [text-shadow:0_1px_8px_rgba(6,16,36,0.9)] leading-relaxed">
+              Bring them in, train them, and release them. Join a vibrant family in Cape
+              Town building people, homes, and communities grounded in Christian values.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {actionButtons}
+            {countdownCard}
+          </div>
         </div>
       </div>
 
@@ -171,54 +173,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive }) => {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-20 pb-10 lg:pt-24 lg:pb-12 flex flex-col justify-between">
           <div className="grid grid-cols-12 gap-8 items-end my-auto">
             {/* Left Column: White Typography & CTAs */}
-            <div className="col-span-6 lg:col-span-7 self-center">{heroCopy}</div>
+            <div className="col-span-6 lg:col-span-7 self-center">
+              <p className="text-xs sm:text-sm font-semibold tracking-wide text-white/95 [text-shadow:0_1px_6px_rgba(6,16,36,0.75)] mb-3">
+                Faith in God Ministries International · Cape Town Branch
+              </p>
+              <h1 className="font-display text-[clamp(2rem,4vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_14px_rgba(6,16,36,0.75)] text-balance mb-5">
+                Welcome to Champions World Assembly
+              </h1>
+              <p className="text-base lg:text-lg text-white/95 [text-shadow:0_1px_8px_rgba(6,16,36,0.85)] leading-relaxed max-w-[54ch] mb-8">
+                Bring them in, train them, and release them. Join a vibrant family in Cape
+                Town building people, homes, and communities grounded in Christian values.
+              </p>
+
+              {actionButtons}
+            </div>
 
             {/* Right Column: Compact 2x Smaller & 2x Glossy Transparent Countdown below Leadership Portrait */}
             <div className="col-span-6 lg:col-span-5 flex justify-end items-end md:pt-44 lg:pt-56 xl:pt-64">
               {countdownCard}
             </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Full-Width About & Global-to-Local 4-Metric Impact Strip */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div id="about">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
-            <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#DC2626] mb-2">
-                Global Vision · Local Roots
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight text-balance">
-                Building faith, family, and posterity.
-              </h2>
-            </div>
-            <div className="lg:col-span-7">
-              <p className="text-base text-[#4B5563] leading-relaxed">
-                FIG Cape Town is a thriving local assembly of Faith in God Ministries
-                International—a global Christian ministry serving families, young people,
-                communities, and nations through worship, discipleship, missions,
-                humanitarian work, and leadership development. Connected to our Global HQ in
-                Harare, Zimbabwe, our Western Cape assembly brings people together across
-                Maitland, Woodstock, and surrounding campuses.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {IMPACT_METRICS.map((metric) => (
-              <div
-                key={metric.label}
-                className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-sm"
-              >
-                <div className="font-display font-mono-tabular text-3xl sm:text-4xl font-extrabold text-[#1E3A8A] tracking-tight">
-                  {metric.value}
-                </div>
-                <div className="text-sm font-medium text-[#4B5563] mt-2">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>
