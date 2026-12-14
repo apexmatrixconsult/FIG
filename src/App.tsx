@@ -164,14 +164,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111827] antialiased overflow-x-hidden flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#111827] antialiased overflow-x-clip flex flex-col">
       <Navbar
         currentPage={activePage}
         onNavigatePage={handleNavigatePage}
         onNavigateSection={handleNavigateSection}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         {activePage === 'home' && (
           <>
             <HeroSection

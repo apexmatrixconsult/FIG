@@ -19,6 +19,10 @@
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
   h1, h2, h3, h4, .font-display {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }

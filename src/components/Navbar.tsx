@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     }`;
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E7EB]">
+    <header className="fixed top-0 inset-x-0 z-40 h-16 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 xl:gap-8">
         {/* Zone 1: Circular Champions Logo Only (Clicks Home) */}
         <button
