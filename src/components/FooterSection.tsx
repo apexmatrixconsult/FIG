@@ -20,18 +20,9 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-[#E5E7EB]">
           {/* Column 1: Cape Town Assembly Identity */}
           <div className="sm:col-span-2 lg:col-span-4 space-y-3">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex items-center justify-center h-14 w-[168px] overflow-hidden shrink-0">
-                <img
-                  src="/assets/aistudio/Fig_Logo_f11e4faa.png"
-                  alt="Faith in God Ministries International logo"
-                  className="w-full h-full object-cover object-center scale-[1.2]"
-                />
-              </span>
-              <span className="font-display font-bold text-sm text-[#1E3A8A]">
-                Cape Town
-              </span>
-            </div>
+            <h3 className="font-display text-base font-bold text-[#111827]">
+              Champions World Assembly · Cape Town
+            </h3>
             <p className="text-sm text-[#4B5563] leading-relaxed">
               Faith in God Ministries International — Cape Town Branch. Bring them in, train
               them, and release them.
