@@ -41,19 +41,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           type="button"
           onClick={() => handlePageClick('home')}
           aria-label="Go to Champions World Assembly & Faith in God Ministries International home page"
-          className="flex items-center gap-1.5 sm:gap-2 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DC2626] rounded-lg"
+          className="flex items-center gap-3 sm:gap-4 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DC2626] rounded-lg"
         >
-          <img
-            src="/assets/aistudio/Champions_Logo_a07661ef.PNG"
-            alt="Champions World Assembly logo"
-            className="h-13 w-13 sm:h-14 sm:w-14 object-contain shrink-0"
-          />
+          <span className="inline-flex items-center justify-center h-12 w-12 sm:h-[54px] sm:w-[54px] overflow-hidden rounded-full shrink-0">
+            <img
+              src="/assets/aistudio/Champions_Logo_a07661ef.PNG"
+              alt="Champions World Assembly logo"
+              className="w-[122%] h-[122%] max-w-none object-contain shrink-0"
+            />
+          </span>
           <span aria-hidden="true" className="h-9 sm:h-10 w-px bg-[#D1D5DB] shrink-0" />
-          <span className="-ml-1.5 sm:-ml-2 inline-flex items-center justify-center h-16 w-[172px] sm:h-[68px] sm:w-[232px] overflow-hidden shrink-0">
+          <span className="inline-flex items-center justify-center h-12 w-[138px] sm:h-[54px] sm:w-[155px] overflow-hidden shrink-0">
             <img
               src="/assets/aistudio/Fig_Logo_f11e4faa.png"
               alt="Faith in God Ministries International logo"
-              className="w-full h-full object-contain scale-[1.62]"
+              className="w-[129%] max-w-none h-auto shrink-0"
             />
           </span>
         </button>
