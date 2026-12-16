@@ -34,24 +34,24 @@ export const Navbar: React.FC<NavbarProps> = ({
     }`;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 h-[72px] bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E7EB]">
+    <header className="fixed top-0 inset-x-0 z-40 h-16 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 xl:gap-8">
-        {/* Zone 1: Enlarged Champions Logo | FIG Logo (Clicks Home) */}
+        {/* Zone 1: Refined Champions Logo | FIG Logo (Clicks Home) */}
         <button
           type="button"
           onClick={() => handlePageClick('home')}
           aria-label="Go to Champions World Assembly & Faith in God Ministries International home page"
-          className="flex items-center gap-3 sm:gap-4 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DC2626] rounded-lg"
+          className="flex items-center gap-2.5 sm:gap-3 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DC2626] rounded-lg"
         >
-          <span className="inline-flex items-center justify-center h-12 w-12 sm:h-[54px] sm:w-[54px] overflow-hidden rounded-full shrink-0">
+          <span className="inline-flex items-center justify-center h-8 w-8 sm:h-9 sm:w-9 overflow-hidden rounded-full shrink-0">
             <img
               src="/assets/aistudio/Champions_Logo_a07661ef.PNG"
               alt="Champions World Assembly logo"
               className="w-[122%] h-[122%] max-w-none object-contain shrink-0"
             />
           </span>
-          <span aria-hidden="true" className="h-9 sm:h-10 w-px bg-[#D1D5DB] shrink-0" />
-          <span className="inline-flex items-center justify-center h-12 w-[138px] sm:h-[54px] sm:w-[155px] overflow-hidden shrink-0">
+          <span aria-hidden="true" className="h-6 sm:h-7 w-px bg-[#D1D5DB] shrink-0" />
+          <span className="inline-flex items-center justify-center h-8 w-[92px] sm:h-9 sm:w-[104px] overflow-hidden shrink-0">
             <img
               src="/assets/aistudio/Fig_Logo_f11e4faa.png"
               alt="Faith in God Ministries International logo"
@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile & Tablet Navigation Drawer (<1024px) */}
       {drawerOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E5E7EB] shadow-lg max-h-[calc(100dvh-72px)] overflow-y-auto">
+        <div className="lg:hidden bg-white border-b border-[#E5E7EB] shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
           <nav
             aria-label="Mobile Navigation"
             className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1"

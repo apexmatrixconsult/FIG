@@ -171,7 +171,7 @@ export default function App() {
         onNavigateSection={handleNavigateSection}
       />
 
-      <main className="flex-1 pt-[72px]">
+      <main className="flex-1 pt-16">
         {activePage === 'home' && (
           <>
             <HeroSection
