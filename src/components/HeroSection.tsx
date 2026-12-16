@@ -23,11 +23,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }
 
   const pad = (val: number) => String(val).padStart(2, '0');
 
-  const renderCountdownCard = (stretched: boolean) => (
+  const renderCountdownCard = (wideCompact: boolean) => (
     <div
       className={`relative overflow-hidden bg-[#091830]/18 backdrop-blur-[3px] border border-white/15 rounded-xl text-white shadow-[0_8px_24px_rgba(4,12,28,0.22),inset_0_1px_0_rgba(255,255,255,0.16)] ${
-        stretched
-          ? 'w-full min-h-[240px] lg:min-h-[295px] xl:min-h-[325px] p-5 lg:p-6 flex flex-col justify-between'
+        wideCompact
+          ? 'w-full px-4 py-2.5 lg:px-5 lg:py-3'
           : 'w-full max-w-[300px] sm:max-w-[310px] p-3 sm:p-3.5'
       }`}
     >
@@ -37,69 +37,96 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }
         className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/8 via-transparent to-transparent"
       />
 
-      <div className={`relative z-10 ${stretched ? 'flex-1 flex flex-col justify-between gap-4' : ''}`}>
-        <div
-          className={`flex items-start justify-between gap-2 border-b border-white/15 ${
-            stretched ? 'pb-3 lg:pb-4' : 'pb-2'
-          }`}
-        >
-          <div className="min-w-0">
-            <p
-              className={`font-medium text-white/95 flex items-center gap-1.5 leading-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.45)] ${
-                stretched ? 'text-xs lg:text-sm' : 'text-[10px] sm:text-[11px]'
-              }`}
-            >
-              <Clock className={`${stretched ? 'w-3.5 h-3.5 lg:w-4 lg:h-4' : 'w-3 h-3'} text-[#F87171] shrink-0`} />
-              <span className="truncate">{snapshot.targetLabel}</span>
-            </p>
-            <p
-              className={`font-semibold text-white mt-0.5 truncate [text-shadow:0_1px_4px_rgba(0,0,0,0.5)] ${
-                stretched ? 'text-sm lg:text-lg' : 'text-[11px] sm:text-xs'
-              }`}
-            >
-              {snapshot.targetDateFormatted}
-            </p>
-          </div>
-        </div>
+      <div className="relative z-10">
+        {wideCompact ? (
+          /* Desktop/Tablet: Single compact top row pairing date info + service toggle */
+          <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 pb-2 border-b border-white/15">
+            <div className="min-w-0">
+              <p className="text-[10px] lg:text-[11px] font-medium text-white/95 flex items-center gap-1.5 leading-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.45)]">
+                <Clock className="w-3 h-3 lg:w-3.5 lg:h-3.5 text-[#F87171] shrink-0" />
+                <span className="truncate">{snapshot.targetLabel}</span>
+              </p>
+              <p className="text-xs lg:text-sm font-semibold text-white mt-0.5 truncate [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
+                {snapshot.targetDateFormatted}
+              </p>
+            </div>
 
-        {/* Segmented Toggle */}
-        <div
-          role="group"
-          aria-label="Countdown Target"
-          className={`grid grid-cols-2 gap-1 p-0.5 bg-white/6 border border-white/15 rounded-md ${
-            stretched ? 'lg:p-1 lg:rounded-lg' : 'mt-2'
-          }`}
-        >
-          <button
-            type="button"
-            onClick={() => setCountdownMode('sunday')}
-            className={`font-semibold rounded transition-colors whitespace-nowrap cursor-pointer ${
-              stretched ? 'px-3 py-1.5 lg:py-2 text-[11px] lg:text-xs' : 'px-2 py-1 text-[10px]'
-            } ${
-              countdownMode === 'sunday'
-                ? 'bg-[#DC2626] text-white shadow-xs'
-                : 'text-white/90 hover:text-white'
-            }`}
-          >
-            Sunday Service
-          </button>
-          <button
-            type="button"
-            onClick={() => setCountdownMode('conference')}
-            className={`font-semibold rounded transition-colors whitespace-nowrap cursor-pointer ${
-              stretched ? 'px-3 py-1.5 lg:py-2 text-[11px] lg:text-xs' : 'px-2 py-1 text-[10px]'
-            } ${
-              countdownMode === 'conference'
-                ? 'bg-[#DC2626] text-white shadow-xs'
-                : 'text-white/90 hover:text-white'
-            }`}
-          >
-            Regional Conference
-          </button>
-        </div>
+            <div
+              role="group"
+              aria-label="Countdown Target"
+              className="grid grid-cols-2 gap-1 p-0.5 bg-white/6 border border-white/15 rounded-md shrink-0"
+            >
+              <button
+                type="button"
+                onClick={() => setCountdownMode('sunday')}
+                className={`px-2.5 py-1 text-[10px] lg:text-[11px] font-semibold rounded transition-colors whitespace-nowrap cursor-pointer ${
+                  countdownMode === 'sunday'
+                    ? 'bg-[#DC2626] text-white shadow-xs'
+                    : 'text-white/90 hover:text-white'
+                }`}
+              >
+                Sunday Service
+              </button>
+              <button
+                type="button"
+                onClick={() => setCountdownMode('conference')}
+                className={`px-2.5 py-1 text-[10px] lg:text-[11px] font-semibold rounded transition-colors whitespace-nowrap cursor-pointer ${
+                  countdownMode === 'conference'
+                    ? 'bg-[#DC2626] text-white shadow-xs'
+                    : 'text-white/90 hover:text-white'
+                }`}
+              >
+                Regional Conference
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="flex items-start justify-between gap-2 pb-2 border-b border-white/15">
+              <div className="min-w-0">
+                <p className="text-[10px] sm:text-[11px] font-medium text-white/95 flex items-center gap-1.5 leading-tight [text-shadow:0_1px_4px_rgba(0,0,0,0.45)]">
+                  <Clock className="w-3 h-3 text-[#F87171] shrink-0" />
+                  <span className="truncate">{snapshot.targetLabel}</span>
+                </p>
+                <p className="text-[11px] sm:text-xs font-semibold text-white mt-0.5 truncate [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
+                  {snapshot.targetDateFormatted}
+                </p>
+              </div>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Countdown Target"
+              className="grid grid-cols-2 gap-1 p-0.5 mt-2 bg-white/6 border border-white/15 rounded-md"
+            >
+              <button
+                type="button"
+                onClick={() => setCountdownMode('sunday')}
+                className={`px-2 py-1 text-[10px] font-semibold rounded transition-colors whitespace-nowrap cursor-pointer ${
+                  countdownMode === 'sunday'
+                    ? 'bg-[#DC2626] text-white shadow-xs'
+                    : 'text-white/90 hover:text-white'
+                }`}
+              >
+                Sunday Service
+              </button>
+              <button
+                type="button"
+                onClick={() => setCountdownMode('conference')}
+                className={`px-2 py-1 text-[10px] font-semibold rounded transition-colors whitespace-nowrap cursor-pointer ${
+                  countdownMode === 'conference'
+                    ? 'bg-[#DC2626] text-white shadow-xs'
+                    : 'text-white/90 hover:text-white'
+                }`}
+              >
+                Regional Conference
+              </button>
+            </div>
+          </>
+        )}
 
         {/* 4-Unit Countdown Grid */}
-        <div className={`grid grid-cols-4 ${stretched ? 'gap-2.5 lg:gap-3 pt-1' : 'gap-1.5 pt-2.5'}`}>
+        <div className={`grid grid-cols-4 ${wideCompact ? 'gap-2 lg:gap-2.5 pt-2' : 'gap-1.5 pt-2.5'}`}>
           {[
             { label: 'Days', value: pad(snapshot.days) },
             { label: 'Hours', value: pad(snapshot.hours) },
@@ -109,19 +136,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }
             <div
               key={unit.label}
               className={`bg-white/6 border border-white/15 rounded-lg text-center flex flex-col justify-center ${
-                stretched ? 'py-3.5 lg:py-5 px-2 lg:rounded-xl' : 'py-1.5 px-1'
+                wideCompact ? 'py-1.5 lg:py-2 px-2' : 'py-1.5 px-1'
               }`}
             >
               <div
                 className={`font-mono-tabular font-bold text-white leading-tight [text-shadow:0_2px_6px_rgba(0,0,0,0.65)] ${
-                  stretched ? 'text-2xl lg:text-3xl xl:text-4xl' : 'text-base sm:text-lg'
+                  wideCompact ? 'text-lg lg:text-xl xl:text-2xl' : 'text-base sm:text-lg'
                 }`}
               >
                 {unit.value}
               </div>
               <div
                 className={`font-medium text-white/90 [text-shadow:0_1px_4px_rgba(0,0,0,0.55)] ${
-                  stretched ? 'text-[11px] lg:text-xs mt-1' : 'text-[10px] mt-0.5'
+                  wideCompact ? 'text-[10px] lg:text-[11px] mt-0.5' : 'text-[10px] mt-0.5'
                 }`}
               >
                 {unit.label}
@@ -133,7 +160,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }
         {snapshot.isServiceWindowNow && countdownMode === 'sunday' && (
           <div
             className={`border-t border-white/15 flex items-center justify-between gap-2 font-medium text-white/95 ${
-              stretched ? 'pt-3 text-xs' : 'mt-2 pt-2 text-[10px]'
+              wideCompact ? 'mt-2 pt-1.5 text-[11px]' : 'mt-2 pt-2 text-[10px]'
             }`}
           >
             <span className="truncate">In session in Maitland</span>
@@ -200,7 +227,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }
         </div>
       </div>
 
-      {/* Tablet & Desktop (768px+): Full-Width Hero Banner with Stretched Countdown Below Elbows */}
+      {/* Tablet & Desktop (768px+): Full-Width Hero Banner with 2x Shorter Bottom-Right Countdown */}
       <div className="hidden md:flex relative w-full overflow-hidden min-h-[540px] lg:min-h-[600px] xl:min-h-[640px] items-stretch">
         <img
           src="/assets/aistudio/hero_sec__Landscape__05187ee2.png"
@@ -208,10 +235,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }
           className="absolute inset-0 w-full h-full object-cover object-top"
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-6 lg:pt-20 lg:pb-8 flex flex-col justify-end">
-          <div className="grid grid-cols-12 gap-6 lg:gap-8 items-end">
-            {/* Left Column: White Typography & CTAs */}
-            <div className="col-span-6 self-center pb-4 lg:pb-8">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-12 pb-4 lg:pt-16 lg:pb-5 flex flex-col">
+          <div className="grid grid-cols-12 gap-6 lg:gap-8 flex-1">
+            {/* Left Column: White Typography & CTAs Centered */}
+            <div className="col-span-6 flex flex-col justify-center pb-6">
               <p className="text-xs sm:text-sm font-semibold tracking-wide text-white/95 [text-shadow:0_1px_6px_rgba(6,16,36,0.75)] mb-3">
                 Faith in God Ministries International · Cape Town Branch
               </p>
@@ -226,8 +253,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }
               {actionButtons}
             </div>
 
-            {/* Right Column: Stretched Low-Gloss Countdown Covering Couple Below Elbows to Bottom */}
-            <div className="col-span-6 flex items-end pt-36 lg:pt-48 xl:pt-52">
+            {/* Right Column: 2x Shorter Low-Gloss Countdown Anchored Flush Bottom-Right */}
+            <div className="col-span-6 flex flex-col justify-end">
               {renderCountdownCard(true)}
             </div>
           </div>
