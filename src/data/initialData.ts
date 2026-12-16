@@ -14,6 +14,7 @@ export const GENERATED_IMAGES = {
   arrowKids: '/src/assets/images/ministry_arrow_kids_1797202727602.jpg',
   watchLiveStage: '/src/assets/images/media_watch_live_stage_1796810726497.jpg',
   operationNehemiah: '/src/assets/images/news_operation_nehemiah_1796810726063.jpg',
+  goshenBibleSchool: '/src/assets/images/news_goshen_bible_school_1797452036038.jpg',
 };
 
 export const IMPACT_METRICS = [
@@ -255,6 +256,23 @@ export const INITIAL_NEWS: NewsItem[] = [
       'Healthy churches grow out of resilient homes. The Family Institution Intensive brings together experienced pastoral couples, family counsellors, and Christian educators for two focused days of teaching and table dialogue.',
       'Sessions cover communication and covenant stewardship in marriage, raising grounded children and teens in a digital world, and healing generational patterns through grace.',
       'Childcare via Arrow Kids is provided on-site so both parents can engage fully without distraction.',
+    ],
+  },
+  {
+    id: 'news-goshen-bible-school-2027',
+    title: 'Goshen Bible School 2027 Enrolments Open',
+    category: 'Bible School',
+    publishedLabel: 'December 2026',
+    location: 'Cape Town & Online Regional Hub',
+    summary:
+      'Applications are now open for the 2027 Goshen Bible School academic intake for aspiring ministers, leaders, and disciples.',
+    impactStat: '2027 Intake · Applications Open',
+    imageUrl: GENERATED_IMAGES.goshenBibleSchool,
+    visualTheme: 'goshen',
+    body: [
+      'Goshen Bible School is now welcoming 2027 enrolments for believers across Cape Town, Southern Africa, and partner regional assemblies seeking deep, structured grounding in Scripture and practical ministry.',
+      'The 2027 programme offers foundational and leadership tracks covering Old and New Testament survey, Christian doctrine, pastoral care, homiletics, and marketplace discipleship—taught through evening classes in Maitland alongside interactive regional online cohorts.',
+      'Prospective students for the February 2027 orientation can register their interest via the welcome desk in Maitland or through Plan Your Visit to receive syllabus dates and fee schedules.',
     ],
   },
 ];

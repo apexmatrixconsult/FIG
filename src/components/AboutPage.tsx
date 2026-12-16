@@ -55,8 +55,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             Building faith, family, and posterity in Cape Town.
           </h1>
           <p className="text-base sm:text-lg text-white/85 mt-4 max-w-2xl leading-relaxed">
-            Champions World Assembly — Cape Town is a thriving Western Cape branch of
-            Faith in God Ministries International, dedicated to raising strong homes and
+            Champions World Assembly is a thriving Faith in God Ministries International,
+            part of Australasia regional branches dedicated to raising strong homes and
             servant leaders across Southern Africa.
           </p>
         </div>

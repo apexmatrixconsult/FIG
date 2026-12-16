@@ -34,20 +34,28 @@ export const Navbar: React.FC<NavbarProps> = ({
     }`;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 h-16 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E7EB]">
+    <header className="fixed top-0 inset-x-0 z-40 h-[72px] bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 xl:gap-8">
-        {/* Zone 1: Circular Champions Logo Only (Clicks Home) */}
+        {/* Zone 1: Enlarged Champions Logo | FIG Logo (Clicks Home) */}
         <button
           type="button"
           onClick={() => handlePageClick('home')}
-          aria-label="Go to Champions World Assembly Cape Town home page"
-          className="flex items-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DC2626] rounded-full"
+          aria-label="Go to Champions World Assembly & Faith in God Ministries International home page"
+          className="flex items-center gap-1.5 sm:gap-2 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DC2626] rounded-lg"
         >
           <img
             src="/assets/aistudio/Champions_Logo_a07661ef.PNG"
             alt="Champions World Assembly logo"
-            className="h-11 w-11 object-contain shrink-0"
+            className="h-13 w-13 sm:h-14 sm:w-14 object-contain shrink-0"
           />
+          <span aria-hidden="true" className="h-9 sm:h-10 w-px bg-[#D1D5DB] shrink-0" />
+          <span className="-ml-1.5 sm:-ml-2 inline-flex items-center justify-center h-16 w-[172px] sm:h-[68px] sm:w-[232px] overflow-hidden shrink-0">
+            <img
+              src="/assets/aistudio/Fig_Logo_f11e4faa.png"
+              alt="Faith in God Ministries International logo"
+              className="w-full h-full object-contain scale-[1.62]"
+            />
+          </span>
         </button>
 
         {/* Zone 2: Single-line Navigation Links (About Us, Ministries, Watch Live, Events, News) */}
@@ -116,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile & Tablet Navigation Drawer (<1024px) */}
       {drawerOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E5E7EB] shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
+        <div className="lg:hidden bg-white border-b border-[#E5E7EB] shadow-lg max-h-[calc(100dvh-72px)] overflow-y-auto">
           <nav
             aria-label="Mobile Navigation"
             className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1"

@@ -60,7 +60,15 @@ export function saveBroadcasts(broadcasts: BroadcastItem[]): void {
 }
 
 export function loadNews(): NewsItem[] {
-  return readStorage<NewsItem[]>(STORAGE_KEYS.news, INITIAL_NEWS);
+  const stored = readStorage<NewsItem[]>(STORAGE_KEYS.news, INITIAL_NEWS);
+  const existingIds = new Set(stored.map((item) => item.id));
+  const missingSeedItems = INITIAL_NEWS.filter((item) => !existingIds.has(item.id));
+  if (missingSeedItems.length > 0) {
+    const merged = [...stored, ...missingSeedItems];
+    writeStorage(STORAGE_KEYS.news, merged);
+    return merged;
+  }
+  return stored;
 }
 
 export function saveNews(news: NewsItem[]): void {

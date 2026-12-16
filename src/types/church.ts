@@ -38,7 +38,7 @@ export interface NewsItem {
   body: string[];
   impactStat: string;
   imageUrl?: string;
-  visualTheme: 'nehemiah' | 'worship' | 'family';
+  visualTheme: 'nehemiah' | 'worship' | 'family' | 'goshen';
 }
 
 export interface MinistryInfo {

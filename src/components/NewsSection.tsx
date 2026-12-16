@@ -87,7 +87,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ newsItems }) => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {newsItems.map((item) => (
             <article
               key={item.id}
@@ -107,7 +107,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ newsItems }) => {
                   )}
                 </div>
 
-                <div className="p-6">
+                <div className="p-5 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#4B5563] mb-2">
                     <span className="text-[#1E3A8A] font-semibold">{item.category}</span>
                     <span aria-hidden="true">·</span>
@@ -125,7 +125,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ newsItems }) => {
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-3 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
                 <span className="text-xs font-semibold text-[#DC2626]">
                   {item.impactStat}
                 </span>
