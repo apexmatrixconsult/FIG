@@ -7,12 +7,14 @@ interface NavbarProps {
   currentPage: AppPage;
   onNavigatePage: (page: AppPage) => void;
   onNavigateSection: (sectionId: string) => void;
+  onOpenGiving: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentPage,
   onNavigatePage,
   onNavigateSection,
+  onOpenGiving,
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -58,6 +60,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleSectionClick = (sectionId: string) => {
     setDrawerOpen(false);
     onNavigateSection(sectionId);
+  };
+
+  const handleGiveClick = () => {
+    setDrawerOpen(false);
+    if (typeof onOpenGiving === 'function') {
+      onOpenGiving();
+    } else {
+      onNavigateSection('give');
+    }
   };
 
   const navLinkClass = (isActive = false) =>
@@ -146,11 +157,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </nav>
 
-        {/* Zone 3: Single Primary Action (Give -> scrolls to Give section) + Mobile Trigger */}
+        {/* Zone 3: Single Primary Action (Give -> opens payment gateway pop-up) + Mobile Trigger */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <button
             type="button"
-            onClick={() => handleSectionClick('give')}
+            onClick={handleGiveClick}
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
           >
             Give
@@ -233,7 +244,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="pt-3 mt-2 border-t border-[#E5E7EB]">
               <button
                 type="button"
-                onClick={() => handleSectionClick('give')}
+                onClick={handleGiveClick}
                 className="w-full py-3 px-5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
               >
                 Give

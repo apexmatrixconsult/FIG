@@ -3,6 +3,7 @@ import { AboutPage } from './components/AboutPage';
 import { AdminPortalModal } from './components/AdminPortalModal';
 import { EventsSection } from './components/EventsSection';
 import { FooterSection } from './components/FooterSection';
+import { GivingModal } from './components/GivingModal';
 import { GivingSection } from './components/GivingSection';
 import { HeroSection } from './components/HeroSection';
 import { MediaHubSection } from './components/MediaHubSection';
@@ -62,6 +63,10 @@ export default function App() {
     getAdminSession()
   );
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [givingModalOpen, setGivingModalOpen] = useState(false);
+  const [selectedGivingPillar, setSelectedGivingPillar] = useState<
+    GivingPledge['pillar']
+  >('Missions & Local Outreach');
 
   useEffect(() => {
     const onHashChange = () => {
@@ -114,6 +119,11 @@ export default function App() {
   const handleConnectMinistry = (ministryName: string) => {
     setPreselectedMinistry(ministryName);
     setPlanVisitOpen(true);
+  };
+
+  const handleOpenGiving = (pillar?: GivingPledge['pillar']) => {
+    setSelectedGivingPillar(pillar || 'Missions & Local Outreach');
+    setGivingModalOpen(true);
   };
 
   const handleSubmitRsvp = (payload: {
@@ -169,6 +179,7 @@ export default function App() {
         currentPage={activePage}
         onNavigatePage={handleNavigatePage}
         onNavigateSection={handleNavigateSection}
+        onOpenGiving={() => handleOpenGiving()}
       />
 
       <main className="flex-1 pt-16">
@@ -190,7 +201,7 @@ export default function App() {
 
               <NewsSection newsItems={newsItems} />
 
-              <GivingSection onRecordPledge={handleRecordPledge} />
+              <GivingSection onOpenGiving={handleOpenGiving} />
             </>
           )}
 
@@ -242,6 +253,13 @@ export default function App() {
       />
 
       <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+
+      <GivingModal
+        isOpen={givingModalOpen}
+        initialPillar={selectedGivingPillar}
+        onClose={() => setGivingModalOpen(false)}
+        onRecordPledge={handleRecordPledge}
+      />
     </div>
   );
 }
