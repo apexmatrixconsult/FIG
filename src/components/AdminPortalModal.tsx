@@ -7,6 +7,7 @@ import {
   RsvpRecord,
   VisitInquiry,
 } from '../types/church';
+import { ModalDialog } from './ModalDialog';
 
 interface AdminPortalModalProps {
   isOpen: boolean;
@@ -52,10 +53,8 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
 
   // New broadcast form state
   const [bTitle, setBTitle] = useState('');
-  const [bSpeaker, setBSpeaker] = useState('Pastor Simba Moyo');
+  const [bSpeaker, setBSpeaker] = useState('Bishop Chapfika');
   const [bScripture, setBScripture] = useState('');
-
-  if (!isOpen) return null;
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault();
@@ -113,14 +112,14 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="admin-portal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
+    <ModalDialog
+      isOpen={isOpen}
+      onClose={onClose}
+      labelledBy="admin-portal-title"
+      maxWidthClass="max-w-4xl"
+      backdropClassName="bg-black/55"
     >
-      <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-4xl w-full max-h-[90dvh] overflow-y-auto shadow-xl p-5 sm:p-8">
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
+      <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
           <div>
             <p className="text-xs font-semibold text-[#DC2626]">
               Branch Operations · Maitland & Woodstock
@@ -270,7 +269,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                  className={`px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                     activeTab === tab.id
                       ? 'bg-[#1E3A8A] text-white'
                       : 'text-[#4B5563] hover:text-[#111827]'
@@ -321,9 +320,9 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
             {activeTab === 'visits' && (
               <div className="space-y-3">
                 {visits.length === 0 ? (
-                  <p className="text-sm text-[#4B5563] py-6 text-center bg-[#FAF9F6] rounded-xl border border-[#E5E7EB]">
-                    No visitor inquiries submitted yet. Use “Plan Your Visit” in the header to
-                    create one.
+                  <p className="text-sm text-[#4B5563] py-6 text-center bg-[#FAF9F6] rounded-xl border border-[#E5E7EB] px-4">
+                    No visitor inquiries submitted yet. Use “I&apos;m New” in the hero or “Plan a
+                    Visit” in the footer to create one.
                   </p>
                 ) : (
                   visits.map((v) => (
@@ -405,7 +404,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                     placeholder="Event title (e.g. Maitland Prayer Night)"
                     className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] bg-white text-sm"
                   />
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <select
                       value={evtCategory}
                       onChange={(e) =>
@@ -427,7 +426,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                       className="px-3 py-2 rounded-lg border border-[#E5E7EB] bg-white text-sm"
                     />
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <input
                       type="text"
                       value={evtTime}
@@ -523,7 +522,6 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
             )}
           </div>
         )}
-      </div>
-    </div>
+    </ModalDialog>
   );
 };

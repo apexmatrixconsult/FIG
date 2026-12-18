@@ -178,21 +178,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }
   );
 
   const actionButtons = (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
       <button
         type="button"
         onClick={onWatchLive}
-        className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="inline-flex items-center justify-center gap-2 px-4 min-[375px]:px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs min-[375px]:text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] shadow-md transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        <Play className="w-4 h-4 fill-current" />
+        <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
         Watch Live
       </button>
       <button
         type="button"
         onClick={onImNew}
-        className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-semibold text-white bg-white/15 backdrop-blur-sm border border-white/50 hover:bg-white/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="inline-flex items-center justify-center gap-2 px-4 min-[375px]:px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs min-[375px]:text-sm font-semibold text-white bg-white/15 backdrop-blur-sm border border-white/50 hover:bg-white/25 transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        <UserPlus className="w-4 h-4" />
+        <UserPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         I&apos;m New
       </button>
     </div>
@@ -201,26 +201,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onWatchLive, onImNew }
   return (
     <section id="home">
       {/* Mobile (<768px): Overlaid Hero Reverted with Left-Half Compact Copy Beside Couple */}
-      <div className="md:hidden relative w-full overflow-hidden min-h-[480px] flex items-stretch">
+      <div className="md:hidden relative w-full overflow-hidden min-h-[460px] flex items-stretch">
         <img
           src="/assets/aistudio/hero_sec__Landscape__05187ee2.png"
           alt="Cape Town Table Mountain twilight skyline and leadership portrait"
           className="absolute inset-0 w-full h-full object-cover object-[72%_top]"
         />
 
-        <div className="relative z-10 w-full px-4 sm:px-6 pt-8 pb-8 flex flex-col justify-between gap-6">
+        <div className="relative z-10 w-full px-4 sm:px-6 pt-7 pb-7 flex flex-col justify-between gap-6">
           {/* Left-half constrained text leaving couple on the right unobstructed */}
-          <div className="w-[56%] sm:w-[58%]">
-            <h1 className="font-display text-[1.4rem] sm:text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:0_2px_12px_rgba(6,16,36,0.85)] text-balance mb-2.5">
+          <div className="w-[55%] min-[375px]:w-[56%] sm:w-[58%]">
+            <h1 className="font-display text-[1.25rem] min-[375px]:text-[1.45rem] sm:text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:0_2px_12px_rgba(6,16,36,0.85)] text-balance mb-2">
               Welcome to Champions World Assembly
             </h1>
-            <p className="text-xs sm:text-sm text-white/95 [text-shadow:0_1px_8px_rgba(6,16,36,0.9)] leading-relaxed">
+            <p className="text-[11px] min-[375px]:text-xs sm:text-sm text-white/95 [text-shadow:0_1px_8px_rgba(6,16,36,0.9)] leading-relaxed">
               Bring them in, train them, and release them. Join a vibrant family in Cape
               Town building people, homes, and communities grounded in Christian values.
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {actionButtons}
             {renderCountdownCard(false)}
           </div>

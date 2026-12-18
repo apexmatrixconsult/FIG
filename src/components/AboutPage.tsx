@@ -68,7 +68,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           {IMPACT_METRICS.map((metric) => (
             <div
               key={metric.label}
-              className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-sm"
+              className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#1E3A8A]/40 hover:shadow-md"
             >
               <div className="font-display font-mono-tabular text-3xl sm:text-4xl font-extrabold text-[#1E3A8A] tracking-tight">
                 {metric.value}
@@ -120,7 +120,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             {MANDATE_PILLARS.map((pillar) => (
               <div
                 key={pillar.number}
-                className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-sm"
+                className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#1E3A8A]/40 hover:shadow-md"
               >
                 <span className="font-mono-tabular text-xs font-bold text-[#DC2626]">
                   {pillar.number}.

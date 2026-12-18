@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface ResilientImageProps {
   src?: string;
@@ -14,6 +14,10 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   className = '',
 }) => {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (!src || failed) {
     return (

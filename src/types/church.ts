@@ -26,6 +26,7 @@ export interface BroadcastItem {
   keyPoints: string[];
   isLive?: boolean;
   thumbnailUrl?: string;
+  youtubeUrl?: string;
 }
 
 export interface NewsItem {

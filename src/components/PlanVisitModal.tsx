@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, MapPin, X } from 'lucide-react';
 import { VisitInquiry } from '../types/church';
+import { ModalDialog } from './ModalDialog';
 
 interface PlanVisitModalProps {
   isOpen: boolean;
@@ -32,8 +33,6 @@ export const PlanVisitModal: React.FC<PlanVisitModalProps> = ({
       setMinistryInterest(preselectedMinistry);
     }
   }, [preselectedMinistry]);
-
-  if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,14 +72,13 @@ export const PlanVisitModal: React.FC<PlanVisitModalProps> = ({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="plan-visit-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+    <ModalDialog
+      isOpen={isOpen}
+      onClose={handleClose}
+      labelledBy="plan-visit-title"
+      maxWidthClass="max-w-lg"
     >
-      <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto shadow-xl p-5 sm:p-8">
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
+      <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
           <div>
             <p className="text-xs font-semibold text-[#DC2626]">
               13 8th Avenue, Maitland · Cape Town
@@ -259,7 +257,6 @@ export const PlanVisitModal: React.FC<PlanVisitModalProps> = ({
             </div>
           </form>
         )}
-      </div>
-    </div>
+    </ModalDialog>
   );
 };

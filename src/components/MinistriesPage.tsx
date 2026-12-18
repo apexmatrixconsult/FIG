@@ -70,7 +70,7 @@ export const MinistriesPage: React.FC<MinistriesPageProps> = ({
             {INITIAL_MINISTRIES.map((ministry) => (
               <div
                 key={ministry.id}
-                className="p-5 rounded-xl bg-[#FAF9F6] border border-[#E5E7EB] flex flex-col justify-between gap-3"
+                className="p-5 rounded-xl bg-[#FAF9F6] border border-[#E5E7EB] flex flex-col justify-between gap-3 transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#1E3A8A]/40 hover:shadow-sm"
               >
                 <div>
                   <h3 className="font-display text-lg font-bold text-[#111827]">

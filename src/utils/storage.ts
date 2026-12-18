@@ -52,7 +52,31 @@ export function saveEvents(events: EventItem[]): void {
 }
 
 export function loadBroadcasts(): BroadcastItem[] {
-  return readStorage<BroadcastItem[]>(STORAGE_KEYS.broadcasts, INITIAL_BROADCASTS);
+  const stored = readStorage<BroadcastItem[]>(STORAGE_KEYS.broadcasts, INITIAL_BROADCASTS);
+  const seedById = new Map(INITIAL_BROADCASTS.map((b) => [b.id, b]));
+  let changed = false;
+  const synced = stored.map((item) => {
+    const seed = seedById.get(item.id);
+    if (
+      seed &&
+      (item.speaker !== seed.speaker ||
+        item.thumbnailUrl !== seed.thumbnailUrl ||
+        item.youtubeUrl !== seed.youtubeUrl)
+    ) {
+      changed = true;
+      return {
+        ...item,
+        speaker: seed.speaker,
+        thumbnailUrl: seed.thumbnailUrl,
+        youtubeUrl: seed.youtubeUrl,
+      };
+    }
+    return item;
+  });
+  if (changed) {
+    writeStorage(STORAGE_KEYS.broadcasts, synced);
+  }
+  return synced;
 }
 
 export function saveBroadcasts(broadcasts: BroadcastItem[]): void {

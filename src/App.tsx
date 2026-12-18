@@ -172,42 +172,44 @@ export default function App() {
       />
 
       <main className="flex-1 pt-16">
-        {activePage === 'home' && (
-          <>
-            <HeroSection
-              onWatchLive={handleWatchLiveScroll}
-              onImNew={handleOpenImNew}
+        <div key={activePage} className="animate-page-enter">
+          {activePage === 'home' && (
+            <>
+              <HeroSection
+                onWatchLive={handleWatchLiveScroll}
+                onImNew={handleOpenImNew}
+              />
+
+              <MediaHubSection
+                broadcasts={broadcasts}
+                requestedMode={mediaMode}
+                onModeChange={setMediaMode}
+              />
+
+              <EventsSection events={events} onSubmitRsvp={handleSubmitRsvp} />
+
+              <NewsSection newsItems={newsItems} />
+
+              <GivingSection onRecordPledge={handleRecordPledge} />
+            </>
+          )}
+
+          {activePage === 'about' && (
+            <AboutPage
+              onBackHome={() => handleNavigatePage('home')}
+              onNavigateMinistries={() => handleNavigatePage('ministries')}
+              onPlanVisit={handleOpenImNew}
             />
+          )}
 
-            <MediaHubSection
-              broadcasts={broadcasts}
-              requestedMode={mediaMode}
-              onModeChange={setMediaMode}
+          {activePage === 'ministries' && (
+            <MinistriesPage
+              onBackHome={() => handleNavigatePage('home')}
+              onConnectMinistry={handleConnectMinistry}
+              onPlanVisit={handleOpenImNew}
             />
-
-            <EventsSection events={events} onSubmitRsvp={handleSubmitRsvp} />
-
-            <NewsSection newsItems={newsItems} />
-
-            <GivingSection onRecordPledge={handleRecordPledge} />
-          </>
-        )}
-
-        {activePage === 'about' && (
-          <AboutPage
-            onBackHome={() => handleNavigatePage('home')}
-            onNavigateMinistries={() => handleNavigatePage('ministries')}
-            onPlanVisit={handleOpenImNew}
-          />
-        )}
-
-        {activePage === 'ministries' && (
-          <MinistriesPage
-            onBackHome={() => handleNavigatePage('home')}
-            onConnectMinistry={handleConnectMinistry}
-            onPlanVisit={handleOpenImNew}
-          />
-        )}
+          )}
+        </div>
       </main>
 
       <FooterSection

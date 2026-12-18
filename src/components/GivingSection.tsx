@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { BANK_ACCOUNTS } from '../data/initialData';
 import { GivingPledge } from '../types/church';
+import { ModalDialog } from './ModalDialog';
 
 interface GivingSectionProps {
   onRecordPledge: (pledge: Omit<GivingPledge, 'id' | 'createdAt'>) => void;
@@ -141,11 +142,11 @@ export const GivingSection: React.FC<GivingSectionProps> = ({ onRecordPledge }) 
   return (
     <section id="give" className="py-16 sm:py-20 border-t border-[#E5E7EB] bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#111827] text-white rounded-3xl p-8 sm:p-12 lg:p-14 shadow-sm">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/15">
+        <div className="bg-[#111827] text-white rounded-3xl p-5 sm:p-10 lg:p-14 shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-white/15">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-wider uppercase text-[#F87171] mb-2">
-                Partnership & Generosity
+                Partnership &amp; Generosity
               </p>
               <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-balance">
                 Your partnership helps us reach people, raise families, and serve Cape Town.
@@ -155,18 +156,18 @@ export const GivingSection: React.FC<GivingSectionProps> = ({ onRecordPledge }) 
             <button
               type="button"
               onClick={() => handleOpenWithPillar()}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto"
             >
               <HeartHandshake className="w-4 h-4" />
               Partner With Us / Give
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 pt-8 sm:pt-10">
             {PILLARS.map((pillar, idx) => (
               <div
                 key={pillar.title}
-                className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col justify-between"
+                className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-[background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:bg-white/10 hover:border-white/25"
               >
                 <div>
                   <span className="font-mono-tabular text-xs font-semibold text-[#F87171]">
@@ -192,15 +193,14 @@ export const GivingSection: React.FC<GivingSectionProps> = ({ onRecordPledge }) 
       </div>
 
       {/* South African Giving & Instant EFT Calculator Modal */}
-      {modalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="giving-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs"
-        >
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto shadow-xl p-5 sm:p-8">
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
+      <ModalDialog
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        labelledBy="giving-modal-title"
+        maxWidthClass="max-w-2xl"
+        backdropClassName="bg-black/55"
+      >
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
               <div>
                 <p className="text-xs font-semibold text-[#DC2626]">
                   South African Giving Portal · ZAR
@@ -495,9 +495,9 @@ export const GivingSection: React.FC<GivingSectionProps> = ({ onRecordPledge }) 
                           </p>
                           <p className="text-[#4B5563]">{acct.accountName}</p>
                           <div className="pt-1 space-y-1.5">
-                            <div className="flex items-center justify-between gap-2 bg-[#FAF9F6] px-2.5 py-1.5 rounded-lg">
-                              <span className="text-[#4B5563]">Acc:</span>
-                              <span className="font-mono-tabular font-semibold text-[#111827]">
+                            <div className="flex items-center justify-between gap-2 bg-[#FAF9F6] px-2.5 py-1.5 rounded-lg min-w-0">
+                              <span className="text-[#4B5563] shrink-0">Acc:</span>
+                              <span className="font-mono-tabular font-semibold text-[#111827] truncate min-w-0">
                                 {acct.accountNumber}
                               </span>
                               <button
@@ -505,7 +505,7 @@ export const GivingSection: React.FC<GivingSectionProps> = ({ onRecordPledge }) 
                                 onClick={() =>
                                   handleCopy(`${acct.bankName}-acc`, acct.accountNumber)
                                 }
-                                className="text-[#DC2626] font-semibold cursor-pointer inline-flex items-center gap-1"
+                                className="text-[#DC2626] font-semibold cursor-pointer inline-flex items-center gap-1 shrink-0"
                               >
                                 {copiedKey === `${acct.bankName}-acc` ? (
                                   <>
@@ -518,9 +518,9 @@ export const GivingSection: React.FC<GivingSectionProps> = ({ onRecordPledge }) 
                                 )}
                               </button>
                             </div>
-                            <div className="flex items-center justify-between gap-2 bg-[#FAF9F6] px-2.5 py-1.5 rounded-lg">
-                              <span className="text-[#4B5563]">Branch:</span>
-                              <span className="font-mono-tabular font-semibold text-[#111827]">
+                            <div className="flex items-center justify-between gap-2 bg-[#FAF9F6] px-2.5 py-1.5 rounded-lg min-w-0">
+                              <span className="text-[#4B5563] shrink-0">Branch:</span>
+                              <span className="font-mono-tabular font-semibold text-[#111827] truncate min-w-0">
                                 {acct.branchCode}
                               </span>
                               <button
@@ -528,7 +528,7 @@ export const GivingSection: React.FC<GivingSectionProps> = ({ onRecordPledge }) 
                                 onClick={() =>
                                   handleCopy(`${acct.bankName}-branch`, acct.branchCode)
                                 }
-                                className="text-[#DC2626] font-semibold cursor-pointer inline-flex items-center gap-1"
+                                className="text-[#DC2626] font-semibold cursor-pointer inline-flex items-center gap-1 shrink-0"
                               >
                                 {copiedKey === `${acct.bankName}-branch` ? (
                                   <>
@@ -557,26 +557,24 @@ export const GivingSection: React.FC<GivingSectionProps> = ({ onRecordPledge }) 
                   </p>
                 )}
 
-                <div className="pt-2 flex flex-wrap items-center justify-end gap-3 border-t border-[#E5E7EB]">
+                <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 border-t border-[#E5E7EB]">
                   <button
                     type="button"
                     onClick={() => setModalOpen(false)}
-                    className="px-4 py-2.5 rounded-lg text-sm font-medium text-[#4B5563] hover:text-[#111827] cursor-pointer"
+                    className="px-4 py-2.5 rounded-lg text-sm font-medium text-[#4B5563] hover:text-[#111827] transition-colors cursor-pointer"
                   >
                     Close
                   </button>
                   <button
                     type="submit"
-                    className="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-colors duration-200 cursor-pointer text-center"
                   >
                     Confirm R{amountZar.toLocaleString('en-ZA')} {frequency} Pledge
                   </button>
                 </div>
               </form>
             )}
-          </div>
-        </div>
-      )}
+      </ModalDialog>
     </section>
   );
 };

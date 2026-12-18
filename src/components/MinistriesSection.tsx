@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Calendar, MapPin, Users, X } from 'lucide-react';
 import { INITIAL_MINISTRIES } from '../data/initialData';
 import { MinistryInfo } from '../types/church';
+import { ModalDialog } from './ModalDialog';
 import { ResilientImage } from './ResilientImage';
 
 interface MinistriesSectionProps {
@@ -36,11 +37,11 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {INITIAL_MINISTRIES.map((ministry) => (
             <article
               key={ministry.id}
-              className="bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between"
+              className="group bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#1E3A8A]/40 hover:shadow-md"
             >
               <div>
                 <div className="aspect-[4/3] overflow-hidden bg-[#FAF9F6]">
@@ -48,7 +49,7 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
                     src={ministry.imageUrl}
                     alt={`${ministry.name} in Cape Town`}
                     title={ministry.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="p-5 sm:p-6">
@@ -68,10 +69,10 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedMinistry(ministry)}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E3A8A] hover:text-[#DC2626] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E3A8A] hover:text-[#DC2626] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A] rounded"
                 >
                   <span>Explore Ministry</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
               </div>
             </article>
@@ -80,14 +81,15 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
       </div>
 
       {/* Explore Ministry Modal */}
-      {selectedMinistry && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="ministry-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
-        >
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-xl w-full max-h-[90dvh] overflow-y-auto shadow-xl">
+      <ModalDialog
+        isOpen={!!selectedMinistry}
+        onClose={() => setSelectedMinistry(null)}
+        labelledBy="ministry-modal-title"
+        maxWidthClass="max-w-xl"
+        panelClassName="p-0"
+      >
+        {selectedMinistry && (
+          <>
             <div className="aspect-[16/9] relative overflow-hidden bg-[#FAF9F6]">
               <ResilientImage
                 src={selectedMinistry.imageUrl}
@@ -99,13 +101,13 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
                 type="button"
                 onClick={() => setSelectedMinistry(null)}
                 aria-label="Close ministry details"
-                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 text-[#111827] flex items-center justify-center shadow hover:bg-white cursor-pointer"
+                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 text-[#111827] flex items-center justify-center shadow hover:bg-white transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 sm:p-8">
+            <div className="p-5 sm:p-8">
               <p className="text-xs font-medium text-[#DC2626] mb-1">
                 {selectedMinistry.tagline}
               </p>
@@ -163,7 +165,7 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedMinistry(null)}
-                  className="px-4 py-2.5 rounded-lg text-sm font-medium text-[#4B5563] hover:text-[#111827] cursor-pointer"
+                  className="px-4 py-2.5 rounded-lg text-sm font-medium text-[#4B5563] hover:text-[#111827] transition-colors cursor-pointer"
                 >
                   Close
                 </button>
@@ -174,15 +176,15 @@ export const MinistriesSection: React.FC<MinistriesSectionProps> = ({
                     setSelectedMinistry(null);
                     onConnectMinistry(name);
                   }}
-                  className="px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#DC2626] hover:bg-[#B91C1C] transition-colors duration-200 cursor-pointer"
                 >
                   Connect with {selectedMinistry.name}
                 </button>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </ModalDialog>
     </section>
   );
 };

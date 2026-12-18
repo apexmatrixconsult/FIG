@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Calendar, CheckCircle2, Clock, MapPin, Users, X } from 'lucide-react';
 import { EventCategory, EventItem } from '../types/church';
+import { ModalDialog } from './ModalDialog';
 
 interface EventsSectionProps {
   events: EventItem[];
@@ -131,7 +132,7 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
             {filteredEvents.map((evt) => (
               <article
                 key={evt.id}
-                className="bg-[#FAF9F6] border border-[#E5E7EB] rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-sm"
+                className="bg-[#FAF9F6] border border-[#E5E7EB] rounded-2xl p-5 sm:p-7 flex flex-col justify-between shadow-sm transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#1E3A8A]/40 hover:shadow-md"
               >
                 <div>
                   {/* Unboxed Metadata Line */}
@@ -167,9 +168,9 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => openModal(evt)}
-                    className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#1E3A8A] hover:bg-[#172E6E] transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
+                    className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#1E3A8A] hover:bg-[#172E6E] transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
                   >
-                    Details & RSVP
+                    Details &amp; RSVP
                   </button>
                 </div>
               </article>
@@ -179,14 +180,14 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
       </div>
 
       {/* Details & RSVP Modal */}
-      {selectedEvent && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="event-rsvp-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
-        >
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto shadow-xl p-5 sm:p-8">
+      <ModalDialog
+        isOpen={!!selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+        labelledBy="event-rsvp-title"
+        maxWidthClass="max-w-lg"
+      >
+        {selectedEvent && (
+          <>
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
                 <p className="text-xs font-semibold text-[#DC2626] mb-1">
@@ -349,9 +350,9 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
                 </div>
               </form>
             )}
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </ModalDialog>
     </section>
   );
 };

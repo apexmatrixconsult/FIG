@@ -17,6 +17,9 @@ export const GENERATED_IMAGES = {
   goshenBibleSchool: '/src/assets/images/news_goshen_bible_school_1797452036038.jpg',
 };
 
+export const BISHOP_CHAPFIKA_LIVE_URL = 'https://www.youtube.com/@austinechapfika/streams';
+export const BISHOP_CHAPFIKA_THUMBNAIL = '/assets/aistudio/Youtube_thumbnail_7aab1955.png';
+
 export const IMPACT_METRICS = [
   { value: '7', label: 'Global Regions' },
   { value: '16+', label: 'Nations Reached' },
@@ -110,7 +113,7 @@ export const INITIAL_EVENTS: EventItem[] = [
     id: 'evt-youth-fire-rally',
     title: 'Youth Fire Cape Town Rally',
     category: 'Youth',
-    dateLabel: 'Saturday, 20 Dec',
+    dateLabel: 'Saturday, 19 Dec',
     timeSast: '18:00 SAST',
     venue: 'Woodstock Assembly Hall, Cape Town',
     summary:
@@ -155,7 +158,7 @@ export const INITIAL_BROADCASTS: BroadcastItem[] = [
   {
     id: 'bcast-1',
     title: 'Building Posterity: Foundations That Outlast Generations',
-    speaker: 'Pastor Simba & Grace Moyo',
+    speaker: 'Bishop Chapfika',
     series: 'Faith, Family & Posterity',
     dateLabel: 'Latest Sunday Service',
     duration: '54:18',
@@ -168,7 +171,8 @@ export const INITIAL_BROADCASTS: BroadcastItem[] = [
       'Practical rhythms for family prayer, hospitality, and community service in Maitland.',
     ],
     isLive: false,
-    thumbnailUrl: GENERATED_IMAGES.watchLiveStage,
+    thumbnailUrl: BISHOP_CHAPFIKA_THUMBNAIL,
+    youtubeUrl: BISHOP_CHAPFIKA_LIVE_URL,
   },
   {
     id: 'bcast-2',

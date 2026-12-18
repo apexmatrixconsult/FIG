@@ -1,5 +1,6 @@
 import React from 'react';
 import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { BISHOP_CHAPFIKA_LIVE_URL } from '../data/initialData';
 
 interface FooterSectionProps {
   onNavigatePage: (page: 'home' | 'about' | 'ministries') => void;
@@ -151,12 +152,12 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 </li>
                 <li>
                   <a
-                    href="https://www.youtube.com"
+                    href={BISHOP_CHAPFIKA_LIVE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#111827] transition-colors"
+                    className="hover:text-[#111827] transition-colors duration-200"
                   >
-                    YouTube
+                    YouTube Live
                   </a>
                 </li>
                 <li>
