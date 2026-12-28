@@ -8,30 +8,9 @@ import {
   QrCode,
   X,
 } from 'lucide-react';
-import { BANK_ACCOUNTS } from '../data/initialData';
+import { BANK_ACCOUNTS, GIVING_PILLARS } from '../data/initialData';
 import { GivingPledge } from '../types/church';
 import { ModalDialog } from './ModalDialog';
-
-export const GIVING_PILLARS: {
-  title: GivingPledge['pillar'];
-  summary: string;
-}[] = [
-  {
-    title: 'Missions & Local Outreach',
-    summary:
-      'Powering Operation Nehemiah food hampers, Cape Flats care drives, and local evangelism teams across Greater Cape Town.',
-  },
-  {
-    title: 'Family & Discipleship',
-    summary:
-      'Sustaining weekly Sunday worship in Maitland, Arrow Kids curricula, Kingdom Woman & Real Man mentorship, and marriage care.',
-  },
-  {
-    title: 'Leadership & Posterity',
-    summary:
-      'Investing in Youth Fire campus outreach at UCT, CPUT & UWC, Worship Culture training cohorts, and Southern Africa leadership development.',
-  },
-];
 
 const ZAR_PRESETS = [150, 350, 750, 1500, 3000];
 

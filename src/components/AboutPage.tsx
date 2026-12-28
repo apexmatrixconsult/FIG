@@ -1,6 +1,18 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, Clock, Globe, HeartHandshake, MapPin, Users } from 'lucide-react';
-import { IMPACT_METRICS } from '../data/initialData';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  Globe,
+  HeartHandshake,
+  MapPin,
+  Users,
+} from 'lucide-react';
+import {
+  CHAMPIONS_BANNER_MANDATE,
+  IMPACT_METRICS,
+  VISION_POINTS,
+} from '../data/initialData';
 
 interface AboutPageProps {
   onBackHome: () => void;
@@ -49,12 +61,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           </button>
 
           <p className="text-xs font-semibold tracking-wider uppercase text-[#F87171] mb-2.5">
-            Global Vision · Local Roots
+            {CHAMPIONS_BANNER_MANDATE.title} · {CHAMPIONS_BANNER_MANDATE.scripture}
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-balance max-w-3xl">
             Building faith, family, and posterity in Cape Town.
           </h1>
-          <p className="text-base sm:text-lg text-white/85 mt-4 max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-white/90 mt-4 max-w-2xl leading-relaxed">
+            {CHAMPIONS_BANNER_MANDATE.statement}
+          </p>
+          <p className="text-sm sm:text-base text-white/80 mt-3 max-w-2xl leading-relaxed">
             Champions World Assembly is a thriving Faith in God Ministries International,
             part of Australasia regional branches dedicated to raising strong homes and
             servant leaders across Southern Africa.
@@ -80,11 +95,51 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           ))}
         </div>
 
+        {/* Vision Points Grid (Full Width, No Banner Image) */}
+        <div className="pb-16 border-b border-[#E5E7EB]">
+          <div className="max-w-3xl mb-10">
+            <p className="text-xs font-semibold tracking-wider uppercase text-[#DC2626] mb-2">
+              Our Vision Points · {CHAMPIONS_BANNER_MANDATE.scripture}
+            </p>
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#111827] tracking-tight text-balance">
+              A prophetic house raising champions and unlocking potential within through God&apos;s Word.
+            </h2>
+            <p className="text-sm sm:text-base text-[#4B5563] mt-3 max-w-2xl leading-relaxed">
+              Six biblical convictions anchor our worship, discipleship, church planting,
+              marketplace empowerment, community compassion, and standard of excellence.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {VISION_POINTS.map((point) => (
+              <article
+                key={point.number}
+                className="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#1E3A8A]/40 hover:shadow-md"
+              >
+                <div>
+                  <span className="font-mono-tabular text-xs font-bold text-[#DC2626]">
+                    {point.number}.
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-[#111827] mt-1.5 mb-2 leading-snug">
+                    {point.title}
+                  </h3>
+                  <p className="text-sm text-[#4B5563] leading-relaxed">
+                    {point.description}
+                  </p>
+                </div>
+                <p className="text-xs font-semibold text-[#1E3A8A] pt-4 mt-4 border-t border-[#E5E7EB]">
+                  {point.scriptures}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+
         {/* Our Story & Global HQ Connection */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-16 border-b border-[#E5E7EB]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start py-16 border-b border-[#E5E7EB]">
           <div className="lg:col-span-5">
             <p className="text-xs font-semibold tracking-wider uppercase text-[#DC2626] mb-2">
-              Our Heritage & Assembly
+              Our Heritage &amp; Assembly
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#111827] tracking-tight text-balance">
               Connected to Global HQ in Harare, rooted in the Mother City.

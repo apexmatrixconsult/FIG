@@ -1,7 +1,7 @@
 import React from 'react';
 import { HeartHandshake } from 'lucide-react';
+import { GIVING_PILLARS } from '../data/initialData';
 import { GivingPledge } from '../types/church';
-import { GIVING_PILLARS } from './GivingModal';
 
 interface GivingSectionProps {
   onOpenGiving: (pillar?: GivingPledge['pillar']) => void;
@@ -9,7 +9,7 @@ interface GivingSectionProps {
 
 export const GivingSection: React.FC<GivingSectionProps> = ({ onOpenGiving }) => {
   return (
-    <section id="give" className="py-16 sm:py-20 border-t border-[#E5E7EB] bg-white">
+    <section id="give" className="below-fold-section py-16 sm:py-20 border-t border-[#E5E7EB] bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#111827] text-white rounded-3xl p-5 sm:p-10 lg:p-14 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-white/15">

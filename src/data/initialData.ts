@@ -2,6 +2,7 @@ import {
   BankAccountDetail,
   BroadcastItem,
   EventItem,
+  GivingPledge,
   MinistryInfo,
   NewsItem,
 } from '../types/church';
@@ -19,6 +20,88 @@ export const GENERATED_IMAGES = {
 
 export const BISHOP_CHAPFIKA_LIVE_URL = 'https://www.youtube.com/@austinechapfika/streams';
 export const BISHOP_CHAPFIKA_THUMBNAIL = '/assets/aistudio/Youtube_thumbnail_7aab1955.png';
+
+export const CHAMPIONS_BANNER_MANDATE = {
+  title: 'Champions World Assembly',
+  statement:
+    "A prophetic house whose mandate is to raise champions and unlock potential within through God's Word.",
+  heroSummary:
+    "A prophetic house raising champions and unlocking potential through God's Word — building homes and communities in Cape Town.",
+  scripture: 'Judges 6:12–14',
+};
+
+export interface VisionPoint {
+  number: string;
+  title: string;
+  description: string;
+  scriptures: string;
+}
+
+export const VISION_POINTS: VisionPoint[] = [
+  {
+    number: '01',
+    title: 'Prophetic Direction, Deliverance & Healing',
+    description:
+      'To become a centre of prophetic direction, deliverance, and healing — and above all, the salvation of souls.',
+    scriptures: 'Amos 3:7 · Luke 10:19 · Mark 6:13 · Acts 19:11',
+  },
+  {
+    number: '02',
+    title: 'Raising Victorious Champions',
+    description:
+      'To raise champions — victorious Christians who are extraordinary through empowering, training, mentoring, and imparting.',
+    scriptures: 'Judges 6:12–14 · 2 Kings 2:12–14',
+  },
+  {
+    number: '03',
+    title: 'Regional & Global Church Planting',
+    description:
+      'To plant and establish churches across the Cape Provinces of South Africa, Australia, and the Oceania/Pacific Islands.',
+    scriptures: 'Mark 16:15–17 · Matthew 28:19–20',
+  },
+  {
+    number: '04',
+    title: 'Marketplace & Kingdom Finance',
+    description:
+      "To raise champion business people who do business in deep waters and serve as a financial powerhouse supporting God's work.",
+    scriptures: 'Luke 5:4 · Exodus 36:2–7',
+  },
+  {
+    number: '05',
+    title: 'Unconditional Love & Compassion',
+    description:
+      'To demonstrate unconditional love amongst people — supporting widows, orphans, and the less privileged in our communities.',
+    scriptures: '1 Corinthians 13 · James 1:27',
+  },
+  {
+    number: '06',
+    title: 'Uncommon Excellence',
+    description:
+      'To be a church of uncommon excellence in worship, stewardship, leadership, and community service.',
+    scriptures: 'Daniel 6:3 · 2 Corinthians 8:7 · Proverbs 22:29',
+  },
+];
+
+export const GIVING_PILLARS: {
+  title: GivingPledge['pillar'];
+  summary: string;
+}[] = [
+  {
+    title: 'Missions & Local Outreach',
+    summary:
+      'Powering Operation Nehemiah food hampers, Cape Flats care drives, and local evangelism teams across Greater Cape Town.',
+  },
+  {
+    title: 'Family & Discipleship',
+    summary:
+      'Sustaining weekly Sunday worship in Maitland, Arrow Kids curricula, Kingdom Woman & Real Man mentorship, and marriage care.',
+  },
+  {
+    title: 'Leadership & Posterity',
+    summary:
+      'Investing in Youth Fire campus outreach at UCT, CPUT & UWC, Worship Culture training cohorts, and Southern Africa leadership development.',
+  },
+];
 
 export const IMPACT_METRICS = [
   { value: '7', label: 'Global Regions' },

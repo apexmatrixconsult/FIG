@@ -95,6 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <img
               src="/assets/aistudio/Champions_Logo_a07661ef.PNG"
               alt="Champions World Assembly logo"
+              decoding="async"
               className="w-[122%] h-[122%] max-w-none object-contain shrink-0"
             />
           </span>
@@ -103,6 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <img
               src="/assets/aistudio/Fig_Logo_f11e4faa.png"
               alt="Faith in God Ministries International logo"
+              decoding="async"
               className="w-[129%] max-w-none h-auto shrink-0"
             />
           </span>

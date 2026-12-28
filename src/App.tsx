@@ -1,17 +1,12 @@
-import { useEffect, useState } from 'react';
-import { AboutPage } from './components/AboutPage';
-import { AdminPortalModal } from './components/AdminPortalModal';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { EventsSection } from './components/EventsSection';
 import { FooterSection } from './components/FooterSection';
-import { GivingModal } from './components/GivingModal';
 import { GivingSection } from './components/GivingSection';
 import { HeroSection } from './components/HeroSection';
+import { LoadingScreen } from './components/LoadingScreen';
 import { MediaHubSection } from './components/MediaHubSection';
-import { MinistriesPage } from './components/MinistriesPage';
 import { AppPage, Navbar } from './components/Navbar';
 import { NewsSection } from './components/NewsSection';
-import { PlanVisitModal } from './components/PlanVisitModal';
-import { PrivacyModal } from './components/PrivacyModal';
 import {
   BroadcastItem,
   EventItem,
@@ -36,6 +31,25 @@ import {
   setAdminSession,
 } from './utils/storage';
 
+const AboutPage = lazy(() =>
+  import('./components/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const MinistriesPage = lazy(() =>
+  import('./components/MinistriesPage').then((m) => ({ default: m.MinistriesPage }))
+);
+const PlanVisitModal = lazy(() =>
+  import('./components/PlanVisitModal').then((m) => ({ default: m.PlanVisitModal }))
+);
+const AdminPortalModal = lazy(() =>
+  import('./components/AdminPortalModal').then((m) => ({ default: m.AdminPortalModal }))
+);
+const PrivacyModal = lazy(() =>
+  import('./components/PrivacyModal').then((m) => ({ default: m.PrivacyModal }))
+);
+const GivingModal = lazy(() =>
+  import('./components/GivingModal').then((m) => ({ default: m.GivingModal }))
+);
+
 function readPageFromHash(): AppPage {
   if (typeof window === 'undefined') return 'home';
   const hash = window.location.hash.toLowerCase();
@@ -45,6 +59,7 @@ function readPageFromHash(): AppPage {
 }
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState<boolean>(true);
   const [activePage, setActivePage] = useState<AppPage>(() => readPageFromHash());
   const [events, setEvents] = useState<EventItem[]>(() => loadEvents());
   const [broadcasts, setBroadcasts] = useState<BroadcastItem[]>(() => loadBroadcasts());
@@ -67,6 +82,10 @@ export default function App() {
   const [selectedGivingPillar, setSelectedGivingPillar] = useState<
     GivingPledge['pillar']
   >('Missions & Local Outreach');
+
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+  }, []);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -98,7 +117,7 @@ export default function App() {
       setActivePage('home');
       window.history.pushState(null, '', `#${sectionId}`);
       window.requestAnimationFrame(() => {
-        window.setTimeout(scrollToTarget, 40);
+        window.setTimeout(scrollToTarget, 60);
       });
     } else {
       window.history.replaceState(null, '', `#${sectionId}`);
@@ -175,6 +194,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#111827] antialiased overflow-x-clip flex flex-col">
+      {showIntro && <LoadingScreen onComplete={handleIntroComplete} />}
+
       <Navbar
         currentPage={activePage}
         onNavigatePage={handleNavigatePage}
@@ -206,19 +227,23 @@ export default function App() {
           )}
 
           {activePage === 'about' && (
-            <AboutPage
-              onBackHome={() => handleNavigatePage('home')}
-              onNavigateMinistries={() => handleNavigatePage('ministries')}
-              onPlanVisit={handleOpenImNew}
-            />
+            <Suspense fallback={<div className="min-h-[60vh] bg-[#FAF9F6]" />}>
+              <AboutPage
+                onBackHome={() => handleNavigatePage('home')}
+                onNavigateMinistries={() => handleNavigatePage('ministries')}
+                onPlanVisit={handleOpenImNew}
+              />
+            </Suspense>
           )}
 
           {activePage === 'ministries' && (
-            <MinistriesPage
-              onBackHome={() => handleNavigatePage('home')}
-              onConnectMinistry={handleConnectMinistry}
-              onPlanVisit={handleOpenImNew}
-            />
+            <Suspense fallback={<div className="min-h-[60vh] bg-[#FAF9F6]" />}>
+              <MinistriesPage
+                onBackHome={() => handleNavigatePage('home')}
+                onConnectMinistry={handleConnectMinistry}
+                onPlanVisit={handleOpenImNew}
+              />
+            </Suspense>
           )}
         </div>
       </main>
@@ -230,36 +255,46 @@ export default function App() {
         onOpenPrivacy={() => setPrivacyOpen(true)}
       />
 
-      <PlanVisitModal
-        isOpen={planVisitOpen}
-        preselectedMinistry={preselectedMinistry}
-        onClose={() => setPlanVisitOpen(false)}
-        onSubmitVisit={handleSubmitVisit}
-      />
+      <Suspense fallback={null}>
+        {planVisitOpen && (
+          <PlanVisitModal
+            isOpen={planVisitOpen}
+            preselectedMinistry={preselectedMinistry}
+            onClose={() => setPlanVisitOpen(false)}
+            onSubmitVisit={handleSubmitVisit}
+          />
+        )}
 
-      <AdminPortalModal
-        isOpen={adminOpen}
-        isAuthenticated={adminAuthenticated}
-        onLogin={handleAdminLogin}
-        onClose={() => setAdminOpen(false)}
-        events={events}
-        broadcasts={broadcasts}
-        rsvps={rsvps}
-        visits={visits}
-        pledges={pledges}
-        onAddEvent={handleAddEvent}
-        onDeleteEvent={handleDeleteEvent}
-        onAddBroadcast={handleAddBroadcast}
-      />
+        {adminOpen && (
+          <AdminPortalModal
+            isOpen={adminOpen}
+            isAuthenticated={adminAuthenticated}
+            onLogin={handleAdminLogin}
+            onClose={() => setAdminOpen(false)}
+            events={events}
+            broadcasts={broadcasts}
+            rsvps={rsvps}
+            visits={visits}
+            pledges={pledges}
+            onAddEvent={handleAddEvent}
+            onDeleteEvent={handleDeleteEvent}
+            onAddBroadcast={handleAddBroadcast}
+          />
+        )}
 
-      <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+        {privacyOpen && (
+          <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+        )}
 
-      <GivingModal
-        isOpen={givingModalOpen}
-        initialPillar={selectedGivingPillar}
-        onClose={() => setGivingModalOpen(false)}
-        onRecordPledge={handleRecordPledge}
-      />
+        {givingModalOpen && (
+          <GivingModal
+            isOpen={givingModalOpen}
+            initialPillar={selectedGivingPillar}
+            onClose={() => setGivingModalOpen(false)}
+            onRecordPledge={handleRecordPledge}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

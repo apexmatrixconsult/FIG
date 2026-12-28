@@ -16,7 +16,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
   onOpenPrivacy,
 }) => {
   return (
-    <footer className="border-t border-[#E5E7EB] bg-[#FAF9F6] pt-14 pb-10">
+    <footer className="below-fold-section border-t border-[#E5E7EB] bg-[#FAF9F6] pt-14 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-[#E5E7EB]">
           {/* Column 1: Cape Town Assembly Identity */}

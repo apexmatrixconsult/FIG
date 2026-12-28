@@ -5,6 +5,8 @@ interface ResilientImageProps {
   alt: string;
   title?: string;
   className?: string;
+  loading?: 'lazy' | 'eager';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export const ResilientImage: React.FC<ResilientImageProps> = ({
@@ -12,6 +14,8 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   alt,
   title,
   className = '',
+  loading = 'lazy',
+  fetchPriority = 'auto',
 }) => {
   const [failed, setFailed] = useState(false);
 
@@ -48,6 +52,9 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

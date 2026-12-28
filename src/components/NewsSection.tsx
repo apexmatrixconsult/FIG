@@ -77,7 +77,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ newsItems }) => {
   const [activeArticle, setActiveArticle] = useState<NewsItem | null>(null);
 
   return (
-    <section id="news" className="py-16 sm:py-20 border-t border-[#E5E7EB]">
+    <section id="news" className="below-fold-section py-16 sm:py-20 border-t border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-semibold tracking-wider uppercase text-[#DC2626] mb-2">

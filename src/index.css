@@ -17,6 +17,7 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overscroll-behavior-y: none;
   }
 
   section[id] {
@@ -31,6 +32,11 @@
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-variant-numeric: tabular-nums;
   }
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }
 
 @keyframes pageEnter {
@@ -73,6 +79,30 @@
   }
 }
 
+@keyframes cwaWordRoll {
+  0%, 20% {
+    transform: translateY(0%);
+  }
+  26%, 46% {
+    transform: translateY(-25%);
+  }
+  52%, 72% {
+    transform: translateY(-50%);
+  }
+  78%, 100% {
+    transform: translateY(-75%);
+  }
+}
+
+@keyframes cwaProgressSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .animate-page-enter {
   animation: pageEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -89,6 +119,17 @@
   animation: modalPanelEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.animate-cwa-word-roll {
+  animation: cwaWordRoll 2350ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.animate-cwa-progress {
+  animation: cwaProgressSweep 2400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: left center;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -97,7 +138,9 @@
   .animate-page-enter,
   .animate-drawer-enter,
   .animate-modal-backdrop,
-  .animate-modal-panel {
+  .animate-modal-panel,
+  .animate-cwa-word-roll,
+  .animate-cwa-progress {
     animation: none;
   }
 }
